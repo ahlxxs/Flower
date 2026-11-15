@@ -92,13 +92,13 @@ header nav { display: flex; gap: clamp(0.875rem, 3vw, 2.25rem); }
 /* 홈 메뉴: 글자만. 가리키거나 누르면 금빛으로 바뀌고 양옆에 장식이 피어난다 */
 .home-menu { width: clamp(17.5rem, 60vw, 45rem); margin: 1.4rem 0 0; display: grid; justify-items: center; gap: .4rem; }
 .home-menu .hm-row { display: flex; justify-content: center; flex-wrap: wrap; gap: .2rem 0; }
-.home-menu button { position: relative; border: 0; background: none; cursor: pointer; padding: .42rem 2.6rem; font-family: 'Nanum Myeongjo', var(--didone), serif; font-weight: 800;
+:is(.home-menu button, .tmenu) { position: relative; border: 0; background: none; cursor: pointer; padding: .42rem 2.6rem; font-family: 'Nanum Myeongjo', var(--didone), serif; font-weight: 800;
   font-size: clamp(1rem, 1.5vw, 1.2rem); letter-spacing: .32em; text-indent: .32em; color: #ece6d6; text-shadow: 0 0 .9rem #0009, 0 .1rem .3rem #000a;
   transition: color .25s, letter-spacing .25s, text-shadow .25s; -webkit-tap-highlight-color: transparent; }
-.home-menu button::before, .home-menu button::after { content: '✦'; position: absolute; top: 50%; translate: 0 -50%; font-size: .7em; letter-spacing: 0; text-indent: 0; color: var(--amber); opacity: 0; transition: opacity .25s, transform .25s; }
-.home-menu button::before { left: .6rem; transform: translateX(.6rem); } .home-menu button::after { right: .6rem; transform: translateX(-.6rem); }
-.home-menu button:is(:hover, :focus-visible, :active, .on) { color: var(--amber); letter-spacing: .38em; text-shadow: 0 0 1.2rem #e8c27a99, 0 .1rem .3rem #000a; outline: none; }
-.home-menu button:is(:hover, :focus-visible, :active, .on)::before, .home-menu button:is(:hover, :focus-visible, :active, .on)::after { opacity: 1; transform: none; }
+:is(.home-menu button, .tmenu)::before, :is(.home-menu button, .tmenu)::after { content: '✦'; position: absolute; top: 50%; translate: 0 -50%; font-size: .7em; letter-spacing: 0; text-indent: 0; color: var(--amber); opacity: 0; transition: opacity .25s, transform .25s; }
+:is(.home-menu button, .tmenu)::before { left: .6rem; transform: translateX(.6rem); } :is(.home-menu button, .tmenu)::after { right: .6rem; transform: translateX(-.6rem); }
+:is(.home-menu button, .tmenu):is(:hover, :focus-visible, :active, .on):not(:disabled) { color: var(--amber); letter-spacing: .38em; text-shadow: 0 0 1.2rem #e8c27a99, 0 .1rem .3rem #000a; outline: none; }
+:is(.home-menu button, .tmenu):is(:hover, :focus-visible, :active, .on):not(:disabled)::before, :is(.home-menu button, .tmenu):is(:hover, :focus-visible, :active, .on):not(:disabled)::after { opacity: 1; transform: none; }
 @media (max-width: 680px) { .home-menu { width: 100%; } .home-menu .hm-row { flex-wrap: nowrap; } .home-menu button { padding: .42rem 1.15rem; font-size: .95rem; letter-spacing: .1em; text-indent: .1em; white-space: nowrap; } .home-menu button:is(:hover, :focus-visible, :active, .on) { letter-spacing: .14em; } .home-menu button::before { left: .05rem; } .home-menu button::after { right: .05rem; } }
 .cta { border: 1px solid var(--amber); background: var(--amber); color: #1b1407; border-radius: 1.875rem; padding: 0.6875rem 1.625rem; font-weight: 500; letter-spacing: .1em; cursor: pointer; }
 .cta.mi::after { display: none; } .cta:hover, .cta:focus-visible { box-shadow: 0 0 1.5rem #e8c27a88; }
@@ -787,6 +787,16 @@ input:checked + .o-tb { border-color: var(--ink); box-shadow: 0 0 0 1px var(--in
 .pb-henge { --bn-veil: #2a0a12; color: #fff0e0; border: 1px solid #ffe0c0aa; box-shadow: 0 .3rem .8rem #0006; }
 .tb-henge { color: #ffe0c0; background: #7a1424; border: 1px solid #ffe0c0aa; }
 .lp-dlg[data-bn="henge"], .lp-dlg[data-bn="henge"] .lp-rec { --leather: #2a0a12; --leather-hi: #4a0f1c; --bronze: #e0502e; --bronze-hi: #ffe0c0; --parch: #fbe4d8; --parch-lo: #ecc6b4; --ink: #5a1420; --t-glow: #c02a2a; }
+/* 대기실 버튼: 홈 메뉴와 같은 글자 버튼 */
+.room .tmenu { display: block; width: 100%; padding: .5rem 1.4rem; font-size: 1rem; letter-spacing: .14em; text-indent: .14em; white-space: nowrap; }
+.room .tmenu:is(:hover, :focus-visible, :active, .on):not(:disabled) { letter-spacing: .18em; }
+.room .tmenu.sub { font-size: .85rem; color: var(--fog); opacity: .85; }
+.lobby-foot .tmenu { font-size: clamp(1.2rem, 1.9vw, 1.5rem); padding: .6rem 3rem; }
+.tmenu:disabled { opacity: .38; cursor: default; }
+.tmenu.ready { color: var(--amber); } .tmenu.ready::before, .tmenu.ready::after { opacity: 1; transform: none; } /* 준비 완료 상태는 금빛으로 남는다 */
+.lobby-foot .tmenu.can { color: var(--amber); text-shadow: 0 0 1.4rem #e8c27a88, 0 .1rem .3rem #000a; animation: tmGlow 2.4s ease-in-out infinite; } /* 시작할 수 있으면 숨 쉬듯 빛난다 */
+@keyframes tmGlow { 50% { text-shadow: 0 0 2.2rem #e8c27acc, 0 .1rem .3rem #000a; } }
+@media (max-width: 680px) { .tmenu { letter-spacing: .14em; text-indent: .14em; } }
 /* 로그인 창 */
 #loginDlg { width: min(100%, 24rem); }
 .login-sub { margin: 0 0 1rem; text-align: center; font-size: .85rem; color: var(--fog); line-height: 1.6; }
@@ -1052,13 +1062,13 @@ input:checked + .o-tb { border-color: var(--ink); box-shadow: 0 0 0 1px var(--in
         <label>맵</label>
         <div class="map-pick" id="mapPick" role="radiogroup" aria-label="맵"></div>
         <p class="map-note" id="mapNote"></p>
-        <button id="inviteFriends" class="btn" type="button">친구 초대</button>
-        <button id="invite" class="btn ghost" type="button">초대 링크 보내기</button>
-        <button id="leave" class="link" type="button">방 나가기</button>
+        <button id="inviteFriends" class="tmenu" type="button">친구 초대</button>
+        <button id="invite" class="tmenu" type="button">초대 링크 보내기</button>
+        <button id="leave" class="tmenu sub" type="button">방 나가기</button>
       </aside>
       <ul class="seats" id="seats" aria-label="참가자"></ul>
     </div>
-    <div class="lobby-foot"><button id="action" class="btn" type="button"></button></div>
+    <div class="lobby-foot"><button id="action" class="tmenu" type="button"></button></div>
   </section>
 
   <section id="game" class="screen" hidden aria-label="게임">
@@ -1819,7 +1829,7 @@ for (const ev of ['animationstart', 'animationiteration']) document.querySelecto
 document.addEventListener('click', e => {
   const b = e.target.closest('button, [role=tab]');
   if (!b || b.disabled) return;
-  sfx(b.matches('.cta, .btn:not(.ghost), .home-menu button') ? 'chime' : 'tick');
+  sfx(b.matches('.cta, .btn:not(.ghost), .home-menu button, .tmenu:not(.sub)') ? 'chime' : 'tick');
 }, true);
 $('sSfx').addEventListener('change', () => sfx('chime')); // 볼륨을 바꾸면 미리 들려 줌
 document.addEventListener('visibilitychange', syncBgm); // 다른 앱으로 가면 멈춤
@@ -2272,7 +2282,8 @@ function renderLobby() {
     : `준비 완료 ${readyN} / ${others.length}`;
   $('action').textContent = me.host ? '게임 시작' : me.ready ? '준비 취소' : '준비하기';
   $('action').disabled = me.host && !room.canStart;
-  $('action').classList.toggle('ghost', !me.host && me.ready);
+  $('action').classList.toggle('ready', !me.host && me.ready);
+  $('action').classList.toggle('can', me.host && room.canStart);
 }
 
 // 방 상태에 맞는 화면으로 (재접속했을 때 게임이 이미 시작됐을 수도 있다)
@@ -2725,7 +2736,7 @@ $('hmCodex').onclick = () => openCodex();
 $('hmProfile').onclick = () => openProfile(null);
 $('hmSettings').onclick = () => openSettings();
 // 터치: 누른 항목이 잠깐 금빛으로 남아 선택된 걸 보여 준다
-document.querySelectorAll('.home-menu button').forEach(b => b.addEventListener('pointerdown', () => { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 600); }));
+document.querySelectorAll('.home-menu button, .tmenu').forEach(b => b.addEventListener('pointerdown', () => { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 600); }));
 $('pCodex').onclick = () => { $('profile').close(); openCodex(); };
 $('cxTitles').onclick = e => { const b = e.target.closest('[data-wear]'); if (b) { b.disabled = true; send({ type: 'profile:title', key: profileKey(), id: b.dataset.wear }); } };
 // 친구의 초대 · 친구가 만든 방 알림: "참가"를 누르면 그 방으로. 게임 중에는 띄우지 않는다
