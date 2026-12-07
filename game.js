@@ -8,7 +8,7 @@
 import { CARDS, buildDeck } from './cards.js';
 
 export const HAND_START = 5;        // 시작 손패
-export const ACTIONS_PER_TURN = 2;  // 한 차례에 쓸 수 있는 카드 수 (규칙 미정: 임시)
+export const ACTIONS_PER_TURN = 3;  // 한 차례(카드 사용 턴)에 쓸 수 있는 카드 수
 export const TURN_MS = 60000;       // 차례 제한 시간
 export const REACT_MS = 10000;      // 공격받았을 때 방어를 고르는 시간
 export const COUNTER_MS = 4000;     // 행동 카드에 "거절"을 낼 수 있는 시간
@@ -534,7 +534,8 @@ function startRound(g, fx) {
 }
 
 /* ---------- 거래 턴 (규칙 4): 원하는 상대에게 뒷면 카드 1장. 무슨 카드라고 말할 수 있다(거짓말 가능) ---------- */
-const cleanClaim = c => (CARDS.some(x => x.name === c) ? c : ''); // 말한 카드 이름 (없거나 이상하면 "말없이")
+// 거래할 때 하는 말: 직접 입력한 그대로 전한다 (실제 카드 이름이 아니어도 됨). 제어 문자만 지우고 20자까지. 비우면 "말없이"
+const cleanClaim = c => String(c ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 20).trim();
 const tradable = id => C(id).name !== '악마의 서'; // 악마의 서는 거래할 수 없다
 export function tradeOffer(g, id, { target, index, claim } = {}) {
   const p = g.pending;

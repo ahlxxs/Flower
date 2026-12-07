@@ -232,17 +232,17 @@ label { display: block; font-size: .78rem; color: var(--dim); margin: 0 0 0.375r
 #game { position: relative; }
 /* 카드 설명 패널: 손패에서 고른 카드를 왼쪽에 크게 */
 .g-detail {
-  position: absolute; z-index: 5; left: clamp(0.75rem, 2.5vw, 1.75rem); top: 8.5rem; bottom: 10.5rem; width: clamp(14rem, 19vw, 18rem);
-  display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: .9rem; padding: 1.1rem 1rem 1rem; overflow: hidden;
-  background: #0a1410e6; border: 1px solid #e8c27a40; border-radius: .6rem; box-shadow: 0 1rem 2.5rem #000b; backdrop-filter: blur(8px);
-  animation: gdIn .25s ease both;
+  position: absolute; z-index: 5; left: 0; top: 3.4rem; bottom: 10.5rem; width: 50%;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1rem, 2.2vw, 2.2rem); padding: 1.4rem clamp(1.2rem, 2.6vw, 2.6rem); overflow: hidden;
+  background: linear-gradient(90deg, #050d09f7, #0a1410ec 85%, #0a1410d8); border: 1px solid #e8c27a40; border-left: 0; border-radius: 0 .9rem .9rem 0; box-shadow: 1rem 0 3rem #000b; backdrop-filter: blur(8px);
+  animation: gdIn .3s cubic-bezier(.2, .7, .2, 1) both;
 }
-@keyframes gdIn { from { opacity: 0; translate: -.8rem 0; } }
-.g-detail .ac { --cw: clamp(9rem, 12vw, 12rem); }
-.gd-info { width: 100%; min-height: 0; overflow-y: auto; text-align: left; padding-right: .2rem; }
-.gd-info h3 { margin: 0 0 .25rem; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 1.15rem; color: var(--amber); }
-.gd-meta { margin: 0 0 .6rem; font-size: .75rem; color: var(--dim); }
-.gd-text { margin: 0; font-size: .86rem; line-height: 1.75; color: var(--text); word-break: keep-all; }
+@keyframes gdIn { from { opacity: 0; translate: -2rem 0; } }
+.g-detail .ac { --cw: clamp(10rem, 16vw, 17rem); }
+.gd-info { width: 100%; max-height: 100%; min-height: 0; overflow-y: auto; text-align: left; padding-right: .2rem; }
+.gd-info h3 { margin: 0 0 .35rem; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: clamp(1.3rem, 2.2vw, 2rem); color: var(--amber); }
+.gd-meta { margin: 0 0 .9rem; font-size: .82rem; color: var(--dim); }
+.gd-text { margin: 0; font-size: clamp(.92rem, 1.15vw, 1.1rem); line-height: 1.85; color: var(--text); word-break: keep-all; }
 .gd-close { position: absolute; top: .4rem; right: .5rem; width: 1.8rem; height: 1.8rem; border: 0; background: none; color: var(--dim); font-size: 1.3rem; cursor: pointer; }
 .gd-close:hover { color: var(--amber); }
 .g-turn, .g-bar .btn, .g-phase b { white-space: nowrap; }
@@ -300,7 +300,7 @@ body.targeting.heal-mode .opp:not(.dead):hover, body.targeting.heal-mode #meSeat
 .phase-bar select { font: inherit; font-size: .85rem; padding: .4rem .6rem; border-radius: .4rem; background: #000a; color: var(--text); border: 1px solid #e8c27a55; max-width: 100%; }
 .phase-bar .btns { justify-content: center; flex-wrap: wrap; } .phase-bar .btns .btn { flex: 0 1 auto; padding: .55rem 1.1rem; font-size: .88rem; }
 .phase-bar .pick-hint { color: var(--amber); font-size: .8rem; }
-@media (max-width: 760px) { .phase-bar { position: fixed; bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 760px) { .phase-bar { position: fixed; top: calc(8px + env(safe-area-inset-top, 0px)); bottom: auto; max-height: 52vh; overflow-y: auto; } } /* 휴대폰: 손패를 가리지 않게 위쪽에 */
 .turn-banner { position: fixed; z-index: 28; left: 50%; top: 36%; translate: -50% -50%; pointer-events: none; opacity: 0; white-space: nowrap;
   padding: .8rem 2.4rem; border-radius: 3rem; background: #050907d9; border: 1px solid #e8c27a66; font-size: clamp(1.1rem, 2.4vw, 1.6rem); letter-spacing: .1em; color: var(--amber); box-shadow: 0 0 2rem #000c; }
 .turn-banner.mine { background: #e8c27a; color: #1b1407; }
@@ -338,10 +338,10 @@ body.targeting.heal-mode .opp:not(.dead):hover, body.targeting.heal-mode #meSeat
 @media (max-width: 760px) { .react-bar { position: fixed; bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px)); } }
 @media (max-width: 760px) { .g-bar { gap: .5rem; } .g-bar .brand { display: none; } }
 @media (max-width: 760px) { /* 휴대폰: 아래에서 올라오는 패널 */
-  .g-detail { position: fixed; left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: 52vh;
-    grid-template-rows: none; grid-template-columns: auto 1fr; align-items: start; animation-name: gdUp; }
+  .g-detail { position: fixed; left: 8px; right: 8px; top: calc(8px + env(safe-area-inset-top, 0px)); bottom: auto !important; width: auto; max-height: 46vh; padding: 1rem; /* 손패·버튼은 아래에 있으니 위쪽에 */
+    border: 1px solid #e8c27a40; border-radius: .8rem; grid-template-columns: auto 1fr; align-items: start; animation-name: gdUp; }
   .g-detail .ac { --cw: 7.5rem; }
-  @keyframes gdUp { from { opacity: 0; translate: 0 1rem; } }
+  @keyframes gdUp { from { opacity: 0; translate: 0 -1rem; } }
 }
 .frame[data-view="game"] > svg :is(.seals, .pulse) { display: none; } /* 게임 중엔 제단과 겹치지 않게 배경 마법진을 숨김 */
 .h-right { display: flex; align-items: center; gap: 1.25rem; }
@@ -797,6 +797,91 @@ input:checked + .o-tb { border-color: var(--ink); box-shadow: 0 0 0 1px var(--in
 .lobby-foot .tmenu.can { color: var(--amber); text-shadow: 0 0 1.4rem #e8c27a88, 0 .1rem .3rem #000a; animation: tmGlow 2.4s ease-in-out infinite; } /* 시작할 수 있으면 숨 쉬듯 빛난다 */
 @keyframes tmGlow { 50% { text-shadow: 0 0 2.2rem #e8c27acc, 0 .1rem .3rem #000a; } }
 @media (max-width: 680px) { .tmenu { letter-spacing: .14em; text-indent: .14em; } }
+/* ---------- 단계 전환 화면: 크게 띄웠다가 사라진 뒤 조작할 수 있다 ---------- */
+.stage { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1rem; --st: #e8c27a;
+  background: radial-gradient(ellipse at 50% 50%, #0c1812cc, #020604f2 72%); opacity: 0; transition: opacity .45s ease; }
+.stage.show { opacity: 1; } .stage.out { opacity: 0; }
+.stage-in { text-align: center; transform: scale(.9); filter: blur(6px); transition: transform 2.3s cubic-bezier(.2, .7, .2, 1), filter .6s ease; }
+.stage.show .stage-in { transform: scale(1); filter: none; }
+.stage-eye { margin: 0 0 .6rem; font-size: .82rem; letter-spacing: .5em; text-indent: .5em; color: var(--st); opacity: .85; }
+.stage h2 { margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: clamp(2.6rem, 7.5vw, 5.6rem); letter-spacing: .28em; text-indent: .28em; color: var(--st);
+  text-shadow: 0 0 2.6rem color-mix(in srgb, var(--st) 60%, transparent), 0 .2rem .5rem #000c; }
+.stage .divider { width: min(22rem, 80%); margin: .6rem auto; color: var(--st); }
+.stage-sub { margin: 0; font-size: clamp(.95rem, 1.4vw, 1.15rem); letter-spacing: .06em; color: var(--fog); }
+.stage.trade { --st: #ffb46a; background: radial-gradient(ellipse at 50% 45%, #3a200ccc, #120902f4 72%); }
+.stage.seal { --st: #cbbcff; background: radial-gradient(ellipse at 50% 45%, #241a5acc, #07051af4 72%); }
+/* ---------- 사람 고르기 창 ---------- */
+.who-box { position: absolute; inset: 0; z-index: 36; display: grid; place-items: center; padding: 1rem; background: #000b; --wc: var(--amber); animation: rise .25s ease both; }
+.who-panel { position: relative; width: min(100%, 46rem); max-height: 88%; overflow-y: auto; padding: 1.7rem 1.6rem 1.3rem; text-align: center; background: #0a1410f2;
+  border: 1px solid color-mix(in srgb, var(--wc) 55%, transparent); border-radius: .9rem; box-shadow: 0 0 2.5rem color-mix(in srgb, var(--wc) 25%, transparent), 0 1.5rem 3rem #000c; }
+.who-panel h2 { margin: 0 0 .35rem; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--wc); letter-spacing: .04em; }
+.who-sub { margin: 0; font-size: .86rem; line-height: 1.6; color: var(--fog); }
+.who-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .7rem; margin: 1.2rem 0; padding: 0; }
+.who-card { width: 100%; display: grid; gap: .35rem; justify-items: center; padding: 1.05rem .6rem .9rem; border-radius: .7rem; border: 1px solid #ffffff26; background: #ffffff09; color: var(--text);
+  cursor: pointer; font: inherit; transition: transform .15s, border-color .15s, box-shadow .15s, background .15s; }
+.who-card:hover, .who-card:focus-visible { transform: translateY(-3px); border-color: var(--wc); box-shadow: 0 0 1.3rem color-mix(in srgb, var(--wc) 45%, transparent); outline: none; }
+.who-card[aria-pressed="true"] { border-color: var(--wc); background: color-mix(in srgb, var(--wc) 20%, transparent); }
+.wc-name { font-size: 1.12rem; font-weight: 600; } .wc-job { font-size: .74rem; color: var(--dim); }
+.who-card .hp { font-size: .8rem; }
+.who-acts { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; } .who-acts .btn { padding: .55rem 1.3rem; font-size: .9rem; }
+.who-box.atk { --wc: #ff6a78; } .wc-ic { width: 1.4rem; height: 1.4rem; fill: none; stroke: var(--wc); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .who-box:not(.atk) .wc-ic { display: none; }
+.who-box.kind { --wc: #7fc8a8; }
+/* 상점풍: 나무 간판과 양피지 카드 */
+.who-box.shop { background: #140a04cc; }
+.who-box.shop .who-panel { --wc: #ffb46a; padding-top: 2.6rem; color: #f6e2c0; background: repeating-linear-gradient(90deg, #4a2c16 0 5rem, #42270f 5rem 5.2rem), #3a2210;
+  border: 4px solid #8a5a2a; box-shadow: inset 0 0 0 2px #2a1608, inset 0 0 2.4rem #0008, 0 1.5rem 3rem #000c; }
+.who-box.shop .who-panel::before { content: '✦ 거 래 소 ✦'; position: absolute; top: .55rem; left: 50%; translate: -50% 0; padding: .2rem 1.2rem; font-size: .72rem; letter-spacing: .3em;
+  color: #3a2410; background: linear-gradient(#ffd98a, #e8a850); border-radius: .3rem; box-shadow: 0 .2rem .4rem #0008; }
+.who-box.shop .who-sub { color: #f0d6a8; }
+.who-box.shop .who-card { color: #3a2410; background: linear-gradient(170deg, #f6e8c8, #e2cc9e); border: 2px solid #b08a5a; }
+.who-box.shop .who-card:hover, .who-box.shop .who-card:focus-visible { border-color: #ffb46a; box-shadow: 0 0 1.4rem #ffb46a88; }
+.who-box.shop .wc-job { color: #7a5a3a; } .who-box.shop .who-card .hp i { filter: saturate(1.3) brightness(.8); }
+.who-box.shop .btn.ghost { color: #ffd59a; border-color: #c08a4a; }
+/* 거래 턴: 게임판이 상점으로 */
+.shop-deco { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .8s; }
+#game.shop .shop-deco { opacity: 1; }
+#game.shop { background: radial-gradient(ellipse 45% 35% at 20% 10%, #ffb85a2e, transparent 70%), radial-gradient(ellipse 45% 35% at 80% 10%, #ffb85a2e, transparent 70%),
+  repeating-linear-gradient(90deg, #2c190bcc 0 7rem, #24140acc 7rem 7.3rem), linear-gradient(#3a2412e6, #140b05f2); }
+#game { isolation: isolate; } /* 상점 장식(z-index -1)이 게임판 배경 위, 내용 아래에 깔리게 */
+.lantern { transform-box: fill-box; transform-origin: 50% 0; animation: sway 5s ease-in-out infinite; } .lantern.l2 { animation-duration: 6.2s; animation-delay: -2s; }
+@keyframes sway { 50% { rotate: 3deg; } }
+.phase-bar.shop { color: #3a2410; background: linear-gradient(#f6e6c6, #e4cd9e); border: 3px solid #8a5a2a; box-shadow: inset 0 0 0 2px #fbf0d8, 0 0 2rem #ffb46a33, 0 1rem 2rem #000b; }
+.phase-bar.shop h4 { color: #8a3a12; } .phase-bar.shop p { color: #4a2e18; }
+.shop-row { display: flex; align-items: center; justify-content: center; gap: .6rem; flex-wrap: wrap; margin: .45rem 0; font-size: .88rem; color: #4a2e18; }
+.shop-row b { color: #7a2a0a; } .shop-lbl { font-size: .72rem; letter-spacing: .12em; color: #8a5a2a; min-width: 4.5rem; text-align: right; }
+.shop-row .pick-hint { color: #a0521c; }
+.phase-bar.shop input { width: min(19rem, 100%); padding: .5rem .75rem; font: inherit; font-size: .9rem; color: #3a2410; background: #fffaf0; border: 1px solid #b08a5a; border-radius: .4rem; }
+.phase-bar.shop input:focus { outline: 2px solid #e8963a; border-color: #e8963a; }
+.phase-bar.shop .btn { background: #6a3a18; border-color: #6a3a18; color: #ffe6c0; } .phase-bar.shop .btn.ghost { background: none; color: #6a3a18; border-color: #8a5a2a; }
+.link-btn { border: 0; background: none; padding: 0; font: inherit; font-size: .8rem; color: #a0521c; text-decoration: underline; cursor: pointer; }
+/* ---------- 봉인 턴: 제단에 카드 넣기 ---------- */
+.altar-page { position: absolute; inset: 0; z-index: 34; display: grid; grid-template-rows: auto auto auto auto; align-content: space-evenly; justify-items: center; gap: .4rem; padding: 1.2rem 1rem 1rem; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #2c2060ee, #07051af8 70%); animation: rise .4s ease both; }
+.ap-head { text-align: center; } .ap-head .stage-eye { --st: #cbbcff; color: #cbbcff; }
+.ap-head h2 { margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.4rem); color: #e2d8ff; letter-spacing: .08em; }
+.ap-status { margin: .3rem 0 0; font-size: .9rem; color: var(--fog); }
+.ap-altar { position: relative; width: min(36vh, 72vw, 26rem); aspect-ratio: 1; align-self: center; transition: transform .25s, filter .25s; }
+.ap-altar svg { width: 100%; height: 100%; overflow: visible; }
+.ap-spin { transform-origin: 100px 100px; animation: spin 40s linear infinite; } .ap-spin.rev { animation-duration: 26s; animation-direction: reverse; }
+.ap-core { animation: apPulse 3.6s ease-in-out infinite; } @keyframes apPulse { 50% { opacity: .65; } }
+.ap-altar.hot { transform: scale(1.07); filter: drop-shadow(0 0 2.4rem #c6b6ff); } .ap-altar.hot .ap-spin { animation-duration: 6s; }
+.ap-altar.took { animation: apTook .9s ease; } @keyframes apTook { 30% { filter: drop-shadow(0 0 3.5rem #fff) brightness(1.6); transform: scale(1.1); } }
+.ap-seal { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.ap-seal small { font-size: .72rem; letter-spacing: .3em; color: #cbbcff; } .ap-seal b { font-family: var(--didone); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.4rem); color: #f4eeff; }
+.ap-hand { position: relative; z-index: 2; list-style: none; display: flex; justify-content: center; gap: .6rem; margin: .2rem 0; padding: .9rem .4rem .2rem; max-width: 100%; overflow-x: auto; }
+.ap-card { display: block; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; transition: transform .15s, opacity .15s; }
+.ap-card .ac { --cw: clamp(5rem, 7.2vw, 6.8rem); pointer-events: none; } .ap-card img { -webkit-user-drag: none; user-select: none; }
+.ap-card:hover, .ap-card:focus-visible { transform: translateY(-.6rem); outline: none; } .ap-card.sel { transform: translateY(-.9rem); filter: drop-shadow(0 0 .9rem #c6b6ff); }
+.ap-card.dragging { opacity: .2; } .ap-card[data-no] { filter: grayscale(.8) brightness(.65); cursor: not-allowed; }
+.ap-card.nope { animation: nope .4s; } @keyframes nope { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
+.ap-ghost { position: fixed; z-index: 60; pointer-events: none; translate: -50% -50%; rotate: -4deg; filter: drop-shadow(0 1rem 1.5rem #000c); }
+.ap-ghost .ac { --cw: clamp(5rem, 7.2vw, 6.8rem); }
+.ap-ghost.sink { transition: left .5s cubic-bezier(.5, 0, .3, 1), top .5s cubic-bezier(.5, 0, .3, 1), scale .5s, opacity .5s, rotate .5s; scale: .15; opacity: 0; rotate: 160deg; }
+.ap-ghost.back { transition: left .3s, top .3s; }
+.altar-page.done .ap-hand, .altar-page.done .ap-btns { display: none; }
+.altar-page.done .ap-altar { filter: drop-shadow(0 0 1.6rem #c6b6ff88); }
+@media (max-width: 760px) { .ap-hand { justify-content: flex-start; } .ap-altar { width: min(30vh, 78vw); } }
+@media (prefers-reduced-motion: reduce) { .stage-in { transition: none; filter: none; } .lantern, .ap-spin, .ap-core { animation: none; } }
 /* 로그인 창 */
 #loginDlg { width: min(100%, 24rem); }
 .login-sub { margin: 0 0 1rem; text-align: center; font-size: .85rem; color: var(--fog); line-height: 1.6; }
@@ -1114,6 +1199,42 @@ input:checked + .o-tb { border-color: var(--ink); box-shadow: 0 0 0 1px var(--in
       </div>
     </div>
     <div class="fx-vignette" id="fxVignette" aria-hidden="true"></div>
+    <!-- 상점 장식 (거래 턴에만) -->
+    <svg class="shop-deco" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs><radialGradient id="lanternGlow"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient></defs>
+      <g class="lantern l1"><path d="M300 0V90" stroke="#6a4424" stroke-width="3"/><circle cx="300" cy="150" r="120" fill="url(#lanternGlow)"/>
+        <path d="M276 96h48l8 18v62l-8 18h-48l-8-18v-62z" fill="#e8963a" stroke="#6a3a18" stroke-width="4"/><path d="M276 96h48M268 114h64M268 176h64M276 194h48M300 96v98" stroke="#6a3a18" stroke-width="3" fill="none"/></g>
+      <g class="lantern l2"><path d="M1300 0V70" stroke="#6a4424" stroke-width="3"/><circle cx="1300" cy="130" r="110" fill="url(#lanternGlow)"/>
+        <path d="M1278 76h44l8 16v56l-8 16h-44l-8-16v-56z" fill="#d8743a" stroke="#6a3a18" stroke-width="4"/><path d="M1270 92h60M1270 148h60M1300 76v88" stroke="#6a3a18" stroke-width="3" fill="none"/></g>
+      <path d="M0 40Q200 90 400 40T800 40T1200 40T1600 40" fill="none" stroke="#6a4424" stroke-width="3"/>
+      <g fill="#c8442a"><path d="M40 44l22 0-11 26z" opacity=".9"/><path d="M140 56l22 0-11 26z" opacity=".9"/><path d="M240 44l22 0-11 26z" opacity=".9"/><path d="M340 56l22 0-11 26z" opacity=".9"/><path d="M440 44l22 0-11 26z" opacity=".9"/><path d="M540 56l22 0-11 26z" opacity=".9"/><path d="M640 44l22 0-11 26z" opacity=".9"/><path d="M740 56l22 0-11 26z" opacity=".9"/><path d="M840 44l22 0-11 26z" opacity=".9"/><path d="M940 56l22 0-11 26z" opacity=".9"/><path d="M1040 44l22 0-11 26z" opacity=".9"/><path d="M1140 56l22 0-11 26z" opacity=".9"/><path d="M1240 44l22 0-11 26z" opacity=".9"/><path d="M1340 56l22 0-11 26z" opacity=".9"/><path d="M1440 44l22 0-11 26z" opacity=".9"/><path d="M1540 56l22 0-11 26z" opacity=".9"/></g>
+    </svg>
+    <!-- 단계 전환: 카드 사용 턴 / 거래 턴 / 봉인 턴 -->
+    <div class="stage" id="stage" hidden aria-live="assertive">
+      <div class="stage-in"><p class="stage-eye" id="stageEye"></p><h2 id="stageTitle"></h2><svg class="divider"><use href="#divider"/></svg><p class="stage-sub" id="stageSub"></p></div>
+    </div>
+    <!-- 사람 고르기 창: 공격 대상, 거래 상대 등 -->
+    <div class="who-box" id="whoBox" hidden role="dialog" aria-modal="true" aria-labelledby="whoTitle">
+      <div class="who-panel"><h2 id="whoTitle"></h2><p class="who-sub" id="whoSub"></p><ul class="who-list" id="whoList"></ul><div class="who-acts" id="whoActs"></div></div>
+    </div>
+    <!-- 봉인 턴: 카드를 끌어 제단에 넣는다 -->
+    <div class="altar-page" id="altarPage" hidden role="dialog" aria-modal="true" aria-labelledby="apTitle">
+      <div class="ap-head"><p class="stage-eye">봉인 턴 · <span id="apLeft"></span></p><h2 id="apTitle">제단에 바칠 카드</h2><p class="ap-status" id="apStatus"></p></div>
+      <div class="ap-altar" id="apAltar">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><radialGradient id="apCore"><stop offset="0" stop-color="#f4eeff" stop-opacity=".9"/><stop offset=".35" stop-color="#a890ff" stop-opacity=".45"/><stop offset="1" stop-color="#6a50d0" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="100" cy="100" r="98" fill="url(#apCore)" class="ap-core"/>
+          <g fill="none" stroke="#d8ccff">
+            <circle cx="100" cy="100" r="94" stroke-width="1.4"/><circle cx="100" cy="100" r="86" stroke-width=".6" stroke-dasharray="2 6"/>
+            <g class="ap-spin"><polygon points="100,30 160,134 40,134" stroke-width="1"/><polygon points="100,170 40,66 160,66" stroke-width="1"/><circle cx="100" cy="100" r="58" stroke-width=".8" stroke-dasharray="14 4 2 4"/></g>
+            <g class="ap-spin rev"><circle cx="100" cy="100" r="40" stroke-width=".7"/><path d="M100 56v8" transform="rotate(0 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(30 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(60 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(90 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(120 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(150 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(180 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(210 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(240 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(270 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(300 100 100)" stroke-width="1.4"/><path d="M100 56v8" transform="rotate(330 100 100)" stroke-width="1.4"/></g>
+          </g>
+        </svg>
+        <div class="ap-seal"><small>봉인</small><b id="apSeal"></b></div>
+      </div>
+      <ul class="ap-hand" id="apHand" aria-label="바칠 카드"></ul>
+      <div class="btns ap-btns"><button class="btn" type="button" id="apOffer" data-act="offerCard" disabled>고른 카드 바치기</button></div>
+    </div>
     <div class="over" id="overBox" hidden role="dialog" aria-modal="true" aria-label="게임 결과">
       <div class="glass ornate">
         <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg><svg class="cn bl"><use href="#corner"/></svg><svg class="cn br"><use href="#corner"/></svg>
@@ -1530,7 +1651,7 @@ setInterval(() => {
 }, MAP_TURN_MS);
 $('mapPick').onclick = e => { const b = e.target.closest('[data-map]'); if (b && !b.disabled) send({ type: 'map', map: b.dataset.map }); };
 function view(name) {
-  if (name !== 'game') { $('overBox').hidden = $('reactBar').hidden = $('gDetail').hidden = true; $('fxVignette').className = 'fx-vignette'; cancelTargeting?.(); }
+  if (name !== 'game') { $('overBox').hidden = $('reactBar').hidden = $('gDetail').hidden = $('altarPage').hidden = $('stage').hidden = true; closeWho(null); stageKey = ''; $('game').classList.remove('shop'); $('fxVignette').className = 'fx-vignette'; cancelTargeting?.(); }
   if (name === 'home' && $('frame').dataset.view !== 'home') playLogo();
   $('frame').dataset.view = name;
   syncBgm();
@@ -1623,6 +1744,7 @@ const fieldChips = p => p.field?.length ? `<span class="field">${p.field.map(f =
 let game = null, picked = null;
 function renderGame(g) {
   game = g; picked = null; showDetail(null);
+  $('game').classList.toggle('shop', g.gphase === 'trade'); // 거래 턴: 상점 분위기
   const me = g.players[0], mine = g.turn === g.you;
   $('gRound').textContent = `ROUND ${g.round}`;
   $('gPhase').textContent = g.phase;
@@ -1690,7 +1812,7 @@ function reveal() {
   $('rvRole').className = 'rv-card ornate ' + room.role;
   $('reveal').hidden = false; $('rvOk').focus();
 }
-$('rvOk').onclick = () => $('reveal').hidden = true;
+$('rvOk').onclick = () => { $('reveal').hidden = true; if (game?.live) checkStage(); };
 $('game').addEventListener('click', e => {
   const b = e.target.closest('[data-job]'), job = b && room?.jobs?.[b.dataset.job];
   if (!job) return;
@@ -1857,7 +1979,7 @@ function selectBtn(b, on = b.getAttribute('aria-pressed') !== 'true') { // 손�
   cancelTargeting();
   $('useCard').disabled = !!usableReason();
   if (game.live && picked && game.gphase === 'action') { const why = usableReason(); $('gNote').textContent = why || '카드 사용을 누르세요.'; $('gNote').classList.toggle('hint', !!why); }
-  if (game.live && !$('phaseBar').hidden) { const v = $('claimSel')?.value; renderPhase(); if (v && $('claimSel')) $('claimSel').value = v; }
+  if (game.live && !$('phaseBar').hidden) renderPhase();
 };
 const pickedIndex = () => picked ? [...$('hand').children].indexOf(picked.parentElement) : -1;
 const pickedCard = () => picked && game.hand[pickedIndex()];
@@ -1876,9 +1998,11 @@ function usableReason() { // 지금 고른 카드를 쓸 수 없는 이유 (쓸 
   if (c.tags.includes('공격') && game.tree) return '세계수가 자라는 동안에는 공격할 수 없습니다.';
   return '';
 }
-function showDetail(card) { // 고른 카드를 왼쪽 패널에 크게. card가 없으면 닫는다
+function showDetail(card) { // 고른 카드를 왼쪽 패널에 크게 (화면 왼쪽 절반, 손패 위까지). card가 없으면 닫는다
   $('gDetail').hidden = !card;
   if (!card) return;
+  if (innerWidth > 760) $('gDetail').style.bottom = Math.max(0, $('game').getBoundingClientRect().bottom - $('hand').getBoundingClientRect().top + 8) + 'px';
+  else $('gDetail').style.bottom = '';
   $('gdCard').innerHTML = cardHTML(card);
   $('gdName').textContent = card.name;
   $('gdMeta').textContent = [card.kind, card.attr, card.job && `${card.job} 전용`, card.stat].filter(Boolean).join(' · ');
@@ -1894,23 +2018,54 @@ $('roleBtn').onclick = () => {
 };
 /* ---------- 카드 사용 ---------- */
 let targeting = null; // { index, card }
-$('useCard').onclick = () => {
+$('useCard').onclick = async () => {
   if (targeting) return cancelTargeting();
   const c = pickedCard(), i = pickedIndex();
   if (!c || usableReason()) return;
-  if (cardNeedsTarget(c)) { // 대상 고르기 모드
-    targeting = { index: i, card: c, spec: c.target, picks: [] };
-    const friendly = !c.tags.includes('공격');
-    document.body.classList.add('targeting'); document.body.classList.toggle('heal-mode', friendly); document.body.classList.toggle('target-self', c.target === 'any');
-    $('useCard').textContent = '취소';
-    $('gNote').textContent = c.target === 'any' ? `${c.name}: 대상을 누르세요 (나도 가능). Esc로 취소`
-      : c.target === 'two' ? `${c.name}: 방벽을 세울 첫 번째 사람을 누르세요. Esc로 취소`
-      : c.tags.includes('공격') ? `${c.name}: 공격할 상대를 누르세요. Esc로 취소` : `${c.name}: 대상을 누르세요. Esc로 취소`;
-    $('gNote').classList.add('hint');
+  if (!cardNeedsTarget(c)) return playCard(i, c);
+  const atk = c.tags.includes('공격'), spec = c.target, id = game.handIds?.[i];
+  const ids = await choosePlayers({
+    title: atk ? '공격할 사람을 선택하세요!' : spec === 'two' ? '방벽을 세울 두 사람을 선택하세요' : spec === 'give' ? '카드를 건넬 사람을 선택하세요' : `${c.name}: 대상을 선택하세요`,
+    sub: `${c.name} · ${c.text}`, theme: atk ? 'atk' : 'kind', count: spec === 'two' ? 2 : 1, allowSelf: spec === 'any' || spec === 'two',
+    valid: () => !usableReason() && (!game.live || game.handIds[i] === id),
+  });
+  if (!Array.isArray(ids)) return;
+  if (spec === 'give') { // 기부: 건넬 내 카드는 손패에서 고른다
+    targeting = { index: i, card: c, spec, picks: ids, step: 'gift' };
+    $('useCard').textContent = '취소'; $('gNote').textContent = `${c.name}: ${nameOf(ids[0])}에게 건넬 카드를 손패에서 누르세요. Esc로 취소`; $('gNote').classList.add('hint');
     return;
   }
-  playCard(i, c);
+  playCard(i, c, ids[0], ids[1]);
 };
+/* 사람 고르기 창. 고른 id 배열, acts의 동작 이름, 또는 취소면 null을 돌려준다. valid()가 거짓이 되면(시간 초과 등) 저절로 닫힌다 */
+var whoDone = null, whoValid = null; // var: 화면 전환(view)이 먼저 불려도 쓸 수 있게
+function choosePlayers({ title, sub = '', theme = '', count = 1, allowSelf = false, acts = [], valid = () => true }) {
+  closeWho(null);
+  return new Promise(res => {
+    whoDone = res; whoValid = valid;
+    const list = game.players.filter(p => p.alive !== false && (allowSelf || p.id !== game.you));
+    $('whoBox').className = 'who-box ' + theme; $('whoTitle').textContent = title; $('whoSub').textContent = sub; $('whoBox').dataset.count = count;
+    $('whoList').innerHTML = list.map(p => `<li><button type="button" class="who-card" data-id="${p.id}" data-name="${esc(p.name)}" aria-pressed="false">
+      <svg class="wc-ic" viewBox="0 0 24 24" aria-hidden="true">${UI_ICON.sword}</svg><span class="wc-name">${esc(p.name)}${p.id === game.you ? ' (나)' : ''}</span><span class="wc-job">${esc(p.job || '')}</span>
+      <span class="hp">${hearts(p.id === game.you ? game.hand.length : p.hand ?? 0)}</span></button></li>`).join('');
+    $('whoActs').innerHTML = acts.map(([a, label]) => `<button class="btn ghost" type="button" data-act="${a}">${label}</button>`).join('')
+      + '<button class="btn ghost" type="button" data-act="cancel">취소</button>';
+    $('whoBox').hidden = false; $('whoList').querySelector('button')?.focus();
+  });
+}
+function closeWho(val) {
+  if (!whoDone) return;
+  const done = whoDone; whoDone = whoValid = null; $('whoBox').hidden = true; done(val);
+}
+$('whoBox').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]')?.dataset.act;
+  if (a) return closeWho(a === 'cancel' ? null : a);
+  const b = e.target.closest('.who-card'); if (!b) { if (e.target === $('whoBox')) closeWho(null); return; }
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  const sel = [...$('whoList').querySelectorAll('[aria-pressed="true"]')].map(x => x.dataset.id);
+  if (sel.length >= +$('whoBox').dataset.count) closeWho(sel);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') closeWho(null); });
 function cancelTargeting() {
   if (!targeting) return;
   targeting = null; document.body.classList.remove('targeting', 'heal-mode', 'target-self');
@@ -1939,6 +2094,7 @@ function chooseTarget(el) { // 대상 고르기 모드에서 사람을 눌렀을
 }
 $('meSeat').addEventListener('click', e => { if (targeting && !e.target.closest('button')) chooseTarget($('meSeat')); });
 function playCard(index, card, target, target2, give) {
+  sfx('play');
   if (game.live) return send({ type: 'use', index, target, target2, give });
   // #preview: 서버 없이 화면에서만 흉내 낸다
   const me = game.players[0];
@@ -1991,43 +2147,45 @@ $('takeBtn').onclick = () => { if ($('takeBtn').dataset.act === 'skip') $('react
 
 /* ---------- 단계 안내 막대: 거래 턴, 거래 답하기, 헌납, 제단 도둑 ---------- */
 let phaseSel = {}, phaseKey = '';
-const CLAIM_OPTIONS = () => '<option value="">무슨 카드인지 말하지 않기</option>' + [...new Set(CARD_DB.map(c => c.name))].map(n => `<option value="${acEsc(n)}">"${acEsc(n)}"(이)라고 말하기</option>`).join('');
 function renderPhase() {
   const p = game.pending, bar = $('phaseBar'), me = game.you;
   const key = JSON.stringify([p?.kind, p?.stage, p?.who, p?.from]);
   if (key !== phaseKey) { phaseKey = key; phaseSel = {}; }
+  if (whoValid && !whoValid()) closeWho(null); // 고르는 동안 상황이 바뀌면(시간 초과 등) 창을 닫는다
+  renderAltar();
   bar.className = 'phase-bar';
-  const show = html => { bar.innerHTML = html; bar.hidden = false; if (phaseSel.claim && $('claimSel')) $('claimSel').value = phaseSel.claim; tickTimers(); };
-  const sel = picked ? `손패에서 고른 카드: <b>${acEsc(pickedCard().name)}</b>` : '<span class="pick-hint">손패에서 카드를 눌러 고르세요.</span>';
+  if (staging) { bar.hidden = true; return; } // 단계 전환 화면이 걷힌 뒤에 조작
+  const show = html => {
+    const typing = document.activeElement?.id === 'claimText';
+    bar.innerHTML = html; bar.hidden = false;
+    const t = $('claimText'); if (t) { t.value = phaseSel.claim || ''; if (typing) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
+    tickTimers();
+  };
+  const sel = picked ? `<b>${acEsc(pickedCard().name)}</b>` : '<span class="pick-hint">손패에서 카드를 누르세요</span>';
+  const claimRow = `<div class="shop-row"><label class="shop-lbl" for="claimText">하는 말</label><input id="claimText" maxlength="20" autocomplete="off" placeholder="무슨 카드라고 할까요? (비우면 말없이)"></div>`;
   if (p?.kind === 'trade' && p.stage === 'offer') {
-    if (p.who !== me) { bar.hidden = true; $('gNote').textContent = `${nameOf(p.who)}의 거래 턴입니다.`; return; }
-    const others = game.players.filter(x => x.id !== me && x.alive !== false);
+    if (p.who !== me) { bar.hidden = true; $('gNote').textContent = `${nameOf(p.who)}이(가) 거래 상대를 고르는 중입니다.`; return; }
+    if (!phaseSel.target && !phaseSel.asked) { phaseSel.asked = true; setTimeout(askTradeTarget, 0); }
+    bar.classList.add('shop');
     const unfair = game.hand.findIndex(c => c.name === '불공정 거래');
     return show(`<h4>거래 턴 · <span id="phaseLeft"></span></h4>
-      <p>상대를 고르고, 손패에서 뒷면으로 내밀 카드를 고르세요. 무슨 카드라고 말할지 정할 수 있습니다(거짓말 가능).<br>${sel}</p>
-      <div class="row2">${others.map(x => `<button type="button" class="who" data-who="${x.id}" aria-pressed="${phaseSel.target === x.id}">${esc(x.name)}</button>`).join('')}</div>
-      <div class="row2"><select id="claimSel" aria-label="말할 카드 이름">${CLAIM_OPTIONS()}</select></div>
+      <div class="shop-row"><span class="shop-lbl">거래 상대</span>${phaseSel.target ? `<b>${esc(nameOf(phaseSel.target))}</b>` : '<i>아직 고르지 않음</i>'}<button type="button" class="link-btn" data-act="pickWho">${phaseSel.target ? '바꾸기' : '고르기'}</button></div>
+      <div class="shop-row"><span class="shop-lbl">내밀 카드</span>${sel}<small>(상대에게는 뒷면으로)</small></div>
+      ${claimRow}
       <div class="btns"><button class="btn" type="button" data-act="offer"${phaseSel.target && picked ? '' : ' disabled'}>거래 제안</button>
       ${unfair >= 0 ? `<button class="btn ghost" type="button" data-act="unfair"${phaseSel.target ? '' : ' disabled'}>불공정 거래 카드로 하기</button>` : ''}
       <button class="btn ghost" type="button" data-act="skip">거래하지 않기</button></div>`);
   }
   if (p?.kind === 'trade' && p.stage === 'answer') {
     if (p.who !== me) { bar.hidden = true; $('gNote').textContent = `${nameOf(p.from)}이(가) ${nameOf(p.who)}에게 거래를 제안했습니다.`; return; }
+    bar.classList.add('shop');
     return show(`<h4>거래 제안 · <span id="phaseLeft"></span></h4>
-      <p><b>${esc(nameOf(p.from))}</b>이(가) ${p.claim ? `<b>"${esc(p.claim)}"</b>(이)라며` : '말없이'} 카드 1장을 뒷면으로 내밀었습니다. 진짜인지는 알 수 없습니다.<br>
-      수락하려면 대신 내밀 카드를 고르세요. ${sel}</p>
-      <div class="row2"><select id="claimSel" aria-label="말할 카드 이름">${CLAIM_OPTIONS()}</select></div>
+      <p><b>${esc(nameOf(p.from))}</b>이(가) ${p.claim ? `<b>"${esc(p.claim)}"</b>(이)라며` : '말없이'}카드 1장을 뒷면으로 내밀었습니다. 진짜인지는 알 수 없습니다.</p>
+      <div class="shop-row"><span class="shop-lbl">대신 내밀 카드</span>${sel}</div>
+      ${claimRow}
       <div class="btns"><button class="btn" type="button" data-act="accept"${picked ? '' : ' disabled'}>수락하고 맞바꾸기</button><button class="btn ghost" type="button" data-act="reject">거절</button></div>`);
   }
-  if (p?.kind === 'offering') {
-    bar.classList.add('offering');
-    const need = p.need.includes(me), done = p.done.includes(me);
-    if (!need) { bar.hidden = true; $('gNote').textContent = `헌납 중… (${p.done.length}/${p.need.length})`; return; }
-    if (done) return show(`<h4>헌납 · <span id="phaseLeft"></span></h4><p>제단에 바칠 카드를 골랐습니다. 다른 사람을 기다리는 중… (${p.done.length}/${p.need.length})</p>`);
-    return show(`<h4>헌납 · <span id="phaseLeft"></span></h4>
-      <p>라운드가 끝났습니다. 손패에서 제단에 바칠 카드 1장을 고르세요. 모두 반드시 바쳐야 하며, 누가 무엇을 냈는지는 섞여서 알 수 없습니다.<br>${sel}</p>
-      <div class="btns"><button class="btn" type="button" data-act="offerCard"${picked && pickedCard().name !== '악마의 서' ? '' : ' disabled'}>제단에 바치기</button></div>`);
-  }
+  if (p?.kind === 'offering') { bar.hidden = true; if (!p.need.includes(me)) $('gNote').textContent = `봉인 턴… (${p.done.length}/${p.need.length})`; return; }
   if (p?.kind === 'thief') {
     const ti = game.hand.findIndex(c => c.name === '제단 도둑');
     if (ti < 0) { bar.hidden = true; $('gNote').textContent = '제단을 공개하는 중…'; return; }
@@ -2039,16 +2197,116 @@ function renderPhase() {
 $('phaseBar').addEventListener('click', e => {
   const who = e.target.closest('[data-who]'), act = e.target.closest('[data-act]')?.dataset.act;
   if (who) { phaseSel.target = who.dataset.who; return renderPhase(); }
-  const claim = $('claimSel')?.value || '';
+  const claim = $('claimText')?.value.trim() || '';
+  if (act === 'pickWho') return askTradeTarget();
   if (act === 'offer') send({ type: 'tradeOffer', target: phaseSel.target, index: pickedIndex(), claim });
   if (act === 'unfair') send({ type: 'tradeUnfair', target: phaseSel.target, index: game.hand.findIndex(c => c.name === '불공정 거래') });
   if (act === 'skip') send({ type: 'tradeSkip' });
   if (act === 'accept') send({ type: 'tradeAnswer', accept: true, index: pickedIndex(), claim });
   if (act === 'reject') send({ type: 'tradeAnswer', accept: false });
-  if (act === 'offerCard') send({ type: 'offer', index: pickedIndex() });
   if (act === 'thief') send({ type: 'thief', index: game.hand.findIndex(c => c.name === '제단 도둑') });
 });
-$('phaseBar').addEventListener('change', e => { if (e.target.id === 'claimSel') phaseSel.claim = e.target.value; });
+$('phaseBar').addEventListener('input', e => { if (e.target.id === 'claimText') phaseSel.claim = e.target.value; });
+$('phaseBar').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'claimText') $('phaseBar').querySelector('[data-act="offer"], [data-act="accept"]')?.click(); });
+const myTradeOffer = () => game.pending?.kind === 'trade' && game.pending.stage === 'offer' && game.pending.who === game.you;
+async function askTradeTarget() { // 거래 상대 고르기 (상점풍 창)
+  if (!myTradeOffer()) return;
+  if (staging) { phaseSel.asked = false; return; } // 전환 화면이 걷힌 뒤 다시 연다
+  const r = await choosePlayers({ title: '거래할 상대를 고르세요', sub: '고른 상대에게 손패 1장을 뒷면으로 내밉니다. 무슨 카드라고 말할지는 직접 적을 수 있어요. 거짓말도 됩니다.',
+    theme: 'shop', acts: [['skip', '거래하지 않기']], valid: myTradeOffer });
+  if (r === 'skip') return send({ type: 'tradeSkip' });
+  if (Array.isArray(r)) { phaseSel.target = r[0]; renderPhase(); }
+}
+
+/* ---------- 봉인 턴: 손패에서 카드를 끌어 제단에 넣는다 (눌러서 고른 뒤 버튼으로도 가능) ---------- */
+var apSel = -1;
+function renderAltar() {
+  const p = game?.pending, page = $('altarPage');
+  if (!game?.live || p?.kind !== 'offering' || staging) { page.hidden = true; apSel = -1; return; }
+  const need = p.need.includes(game.you), done = p.done.includes(game.you);
+  page.hidden = false; page.classList.toggle('done', done || !need);
+  $('apSeal').textContent = `${game.seal[0]} / ${game.seal[1]}`;
+  $('apStatus').textContent = !need ? `다른 사람들이 카드를 바치는 중… (${p.done.length}/${p.need.length})`
+    : done ? `바쳤습니다. 다른 사람을 기다리는 중… (${p.done.length}/${p.need.length})`
+    : '손패에서 카드 1장을 끌어 제단에 넣으세요. 누가 무엇을 냈는지는 섞여서 알 수 없습니다.';
+  const sig = JSON.stringify([game.handIds, need && !done]);
+  if ($('apHand').dataset.sig !== sig) {
+    $('apHand').dataset.sig = sig; apSel = -1;
+    $('apHand').innerHTML = need && !done ? game.hand.map((c, i) => `<li><button type="button" class="ap-card" data-i="${i}" aria-label="${acEsc(c.name)}"${c.name === '악마의 서' ? ' data-no="1" title="악마의 서는 바칠 수 없습니다"' : ''}>${cardHTML(c)}</button></li>`).join('') : '';
+  }
+  $('apOffer').disabled = apSel < 0;
+  tickTimers();
+}
+function offerCard(i, ghost) {
+  const b = $('apHand').querySelector(`[data-i="${i}"]`);
+  if (!b) return;
+  if (b.dataset.no) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('apStatus').textContent = '악마의 서는 제단에 바칠 수 없습니다.'; ghost?.remove(); return; }
+  const r = $('apAltar').getBoundingClientRect();
+  if (!ghost) { const g = b.getBoundingClientRect(); ghost = apGhost(b, g.left + g.width / 2, g.top + g.height / 2); }
+  requestAnimationFrame(() => { ghost.classList.add('sink'); ghost.style.left = r.left + r.width / 2 + 'px'; ghost.style.top = r.top + r.height / 2 + 'px'; });
+  setTimeout(() => { ghost.remove(); $('apAltar').classList.remove('took'); void $('apAltar').offsetWidth; $('apAltar').classList.add('took'); }, 480);
+  b.classList.add('dragging'); sfx('seal');
+  if (game.live) send({ type: 'offer', index: i });
+}
+function apGhost(b, x, y) {
+  const g = document.createElement('div'); g.className = 'ap-ghost'; g.innerHTML = b.innerHTML;
+  g.style.left = x + 'px'; g.style.top = y + 'px'; document.body.append(g); return g;
+}
+const overAltar = (x, y) => { const r = $('apAltar').getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; return Math.hypot(x - cx, y - cy) < r.width * .48; };
+$('apHand').addEventListener('pointerdown', e => {
+  const b = e.target.closest('.ap-card'); if (!b || e.button > 0) return;
+  e.preventDefault();
+  const i = +b.dataset.i, x0 = e.clientX, y0 = e.clientY; let ghost = null;
+  const move = ev => {
+    if (!ghost && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; // 살짝 누른 건 고르기
+    if (!ghost) { ghost = apGhost(b, ev.clientX, ev.clientY); b.classList.add('dragging'); }
+    ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+    $('apAltar').classList.toggle('hot', overAltar(ev.clientX, ev.clientY));
+  };
+  const up = ev => {
+    removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+    $('apAltar').classList.remove('hot');
+    if (!ghost && ev.type === 'pointercancel') return;
+    if (!ghost) { // 눌러서 고르기
+      apSel = apSel === i ? -1 : i;
+      $('apHand').querySelectorAll('.ap-card').forEach(x => x.classList.toggle('sel', +x.dataset.i === apSel)); $('apOffer').disabled = apSel < 0;
+      return;
+    }
+    if (overAltar(ev.clientX, ev.clientY)) return offerCard(i, ghost);
+    const r = b.getBoundingClientRect(); ghost.classList.add('back'); ghost.style.left = r.left + r.width / 2 + 'px'; ghost.style.top = r.top + r.height / 2 + 'px';
+    setTimeout(() => { ghost.remove(); b.classList.remove('dragging'); }, 300);
+  };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+});
+$('apOffer').onclick = () => { if (apSel >= 0) offerCard(apSel); };
+$('apHand').addEventListener('dragstart', e => e.preventDefault()); // 카드 그림의 브라우저 기본 끌기를 막아야 직접 끌기가 된다
+
+/* ---------- 단계 전환: 카드 사용 턴 / 거래 턴 / 봉인 턴을 크게 띄운 뒤 사라지면 조작할 수 있다 ---------- */
+var stageKey = '', staging = false, stageT;
+function stageFor(g) {
+  if (!g?.live || g.over) return null;
+  const mine = g.turn === g.you, who = nameOf(g.turn);
+  if (g.gphase === 'action') return { key: `a:${g.round}:${g.turn}`, cls: 'act', eye: `ROUND ${g.round} · 1단계`, title: '카드 사용 턴',
+    sub: mine ? `내 차례입니다 · 카드를 최대 ${g.actionsMax}장 쓸 수 있습니다` : `${who}의 차례` };
+  if (g.gphase === 'trade') return { key: `t:${g.round}:${g.turn}`, cls: 'trade', eye: `ROUND ${g.round} · 2단계`, title: '거래 턴',
+    sub: mine ? '거래할 상대를 고르세요' : `${who}이(가) 거래할 상대를 고릅니다` };
+  if (g.gphase === 'offering') return { key: `o:${g.round}`, cls: 'seal', eye: `ROUND ${g.round} · 봉인`, title: '봉인 턴', sub: '제단에 카드 1장을 바치세요' };
+  return null;
+}
+function checkStage() {
+  const st = stageFor(game);
+  if (!st || st.key === stageKey || !$('reveal').hidden) return; // 운명 공개 창이 닫힌 뒤에 띄운다
+  stageKey = st.key; staging = true; closeWho(null);
+  const el = $('stage');
+  el.className = 'stage ' + st.cls; $('stageEye').textContent = st.eye; $('stageTitle').textContent = st.title; $('stageSub').textContent = st.sub;
+  el.hidden = false; void el.offsetWidth; el.classList.add('show'); sfx('chime');
+  renderPhase();
+  clearTimeout(stageT);
+  stageT = setTimeout(() => {
+    el.classList.add('out');
+    stageT = setTimeout(() => { el.hidden = true; el.classList.remove('show', 'out'); staging = false; renderPhase(); }, 450);
+  }, still ? 900 : 1700);
+}
 
 /* 고르기 창: 불공정 거래(상대 카드 1 + 내 카드 1), 상점(카드 1), 고블린(사람 1), 강제(대상), 여명과 황혼의 산(3장) */
 let pickSel = {};
@@ -2124,6 +2382,7 @@ function tickTimers() {
   const sec = d => Math.max(0, Math.ceil((d - Date.now()) / 1000));
   if (!game.over && $('gTurn').dataset.base) $('gTurn').textContent = `${$('gTurn').dataset.base} · ${sec(game.pending ? reactDeadline : turnDeadline)}초`;
   if ($('phaseLeft')) $('phaseLeft').textContent = `${sec(reactDeadline)}초`;
+  if (!$('altarPage').hidden) $('apLeft').textContent = `${sec(reactDeadline)}초`;
   if ($('reactLeft')) $('reactLeft').textContent = `(${sec(reactDeadline)}초)`;
 }
 setInterval(tickTimers, 500);
@@ -2180,7 +2439,7 @@ function playFx(list = []) {
     if (f.kind === 'block') { sfx('block'); flash(f.target, 'fx-block', '방어!'); }
     if (f.kind === 'heal') { sfx('heal'); flash(f.target, 'fx-heal', `+${f.amount}`); }
     if (f.kind === 'death') { sfx('death'); flash(f.target, 'fx-hit', '쓰러짐'); }
-    if (f.kind === 'turn') { banner(f.id); if (f.id === game.you) sfx('chime'); return setTimeout(done, 300); }
+    if (f.kind === 'turn') return setTimeout(done, 100); // 차례 알림은 단계 전환 화면(카드 사용 턴)이 맡는다
     if (f.kind === 'steal') { sfx('hit'); flash(f.target, 'fx-hit', '-1'); flash(f.by, 'fx-heal', '+1'); }
     if (f.kind === 'refuse') { sfx('block'); flash(f.by, 'fx-block', '거절!'); }
     if (f.kind === 'charm') { sfx('heal'); flash(f.target, 'fx-block', f.kind === 'charm' ? '♥' : ''); }
@@ -2189,7 +2448,7 @@ function playFx(list = []) {
     if (f.kind === 'reveal-role') { sfx('block'); const p = game.players.find(x => x.id === f.target); flash(f.target, 'fx-block', ROLE_LABEL[p?.role] || '정체 공개'); }
     if (f.kind === 'peek') { showCards('관심법', `${nameOf(f.target)}의 손패입니다. 나만 볼 수 있습니다.`, f.cards); }
     if (f.kind === 'reveal') { showCards('공개', `${nameOf(f.target)}의 손패가 모두에게 공개되었습니다.`, f.cards, 7000); }
-    if (f.kind === 'trade-turn') { banner(null, f.id === game.you ? '내 거래 턴입니다' : `${nameOf(f.id)}의 거래 턴`); return setTimeout(done, 200); }
+    if (f.kind === 'trade-turn') return setTimeout(done, 50); // 거래 턴 알림은 단계 전환 화면이 맡는다
     if (f.kind === 'offer') { sfx('play'); flash(f.target, 'fx-block', '거래 제안'); }
     if (f.kind === 'trade-done') { sfx('chime'); flash(f.a, 'fx-block', '⇄'); flash(f.b, 'fx-block', '⇄'); }
     if (f.kind === 'traded') { // 나만 보는 알림: 받은 카드
@@ -2197,7 +2456,7 @@ function playFx(list = []) {
       banner(null, f.thief ? `제단에서 "${got}"을(를) 가져왔습니다` : `${nameOf(f.with)}에게서 "${got}"을(를) 받았습니다${f.claim ? ` (상대는 "${f.claim}"이라고 했습니다)` : ''}`);
       return setTimeout(done, 600);
     }
-    if (f.kind === 'offering') { sfx('death'); banner(null, '라운드 끝 · 헌납'); return setTimeout(done, 400); }
+    if (f.kind === 'offering') return setTimeout(done, 50); // 봉인 턴 알림은 단계 전환 화면이 맡는다
     if (f.kind === 'offered') flash(f.by, 'fx-heal', '✓');
     if (f.kind === 'placed') sfx('hit');
     if (f.kind === 'altar') {
@@ -2314,6 +2573,7 @@ function onGame(msg) {
   if (msg.fx.some(f => f.kind === 'use' && f.by === room.you)) keepPick = keepPickId = null; // 내가 쓴 카드는 선택 해제
   renderGame(fromServer());
   playFx(msg.fx);
+  checkStage();
 }
 function syncView() {
   const want = room.started ? 'game' : 'lobby';

@@ -42,6 +42,16 @@ t('거래: 뒷면으로 내밀고, 말은 거짓말일 수 있다. 수락하면 
   assert.ok(r.fx.some(f => f.kind === 'traded' && f.to === 'b' && f.claim === '검'), 'B는 받은 카드와 A가 한 말을 안다');
   assert.equal(viewFor(g, 'a').turn, 'b', '거래 1번 뒤 다음 사람');
 });
+t('거래할 때 하는 말은 직접 적은 그대로 (없는 카드 이름도), 20자까지', () => {
+  const g = fresh({ a: ['꽃'], b: ['꽃'] }); endTurn(g, 'a');
+  tradeOffer(g, 'a', { target: 'b', index: 0, claim: '  이건 진짜 전설의 성검이야!! 믿어봐 제발\n ' });
+  assert.equal(viewFor(g, 'b').pending.claim, '이건 진짜 전설의 성검이야!! 믿어봐');
+});
+t('카드 사용 턴에는 카드를 3장까지 쓴다', () => {
+  const g = fresh({ a: ['치유 물약', '치유 물약', '치유 물약', '치유 물약', '치유 물약'] });
+  for (let i = 0; i < 3; i++) assert.ok(!useCard(g, 'a', 0).error, `${i + 1}장째`);
+  assert.ok(useCard(g, 'a', 0).error, '4장째는 안 됨');
+});
 t('거래 거절 / 암시장이면 2번까지', () => {
   let g = fresh({ a: ['꽃'], b: ['꽃'] }); endTurn(g, 'a');
   tradeOffer(g, 'a', { target: 'b', index: 0 }); tradeAnswer(g, 'b', { accept: false });

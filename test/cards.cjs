@@ -24,13 +24,19 @@ const ok = (c, l) => { if (!l) return; if (!c) failed++; console.log((c ? 'PASS 
   const hand = (p, names) => p.evaluate(n => send({ type: 'debugHand', names: n }), names);
   const st = p => p.evaluate(() => ({ turn: game.turn, you: game.you, hand: game.hand.map(c => c.name), soul: game.players[0].soul, log: game.log.join(' / ') }));
   const pickCard = async (p, name) => { const i = (await st(p)).hand.indexOf(name); await p.click(`#hand li:nth-child(${i + 1}) button`); await sleep(120); };
-  const target = async (p, who) => { await p.click(`#opps .opp[data-name="${who}"]`); await sleep(250); };
+  const target = async (p, who) => { await p.click(`#whoBox .who-card[data-name="${who}"]`); await sleep(250); }; // 대상 고르기 창에서
+  const stageText = p => p.evaluate(() => { const s = document.getElementById('stage'); return s.hidden ? '' : s.textContent; });
 
   ok((await st(A)).hand.length === 6, '첫 차례에도 1장 뽑음 (5 → 6)');
   await hand(A, ['도둑질', '관심법', '검', '꽃']); await hand(B, ['거절', '방패', '꽃']); await hand(C, ['꽃', '검']); await sleep(300);
 
-  // 1. 도둑질 → B가 거절
-  await pickCard(A, '도둑질'); await A.click('#useCard'); await target(A, 'B');
+  // 0. 단계 전환 화면 → 사라진 뒤 조작
+  ok((await A.textContent('#stageTitle')) === '카드 사용 턴', '첫 차례: "카드 사용 턴" 전환 화면');
+  // 1. 도둑질 → B가 거절 (대상은 "공격할 사람을 선택하세요" 같은 별도 창에서)
+  await pickCard(A, '도둑질'); await A.click('#useCard');
+  await A.waitForSelector('#whoBox:not([hidden])');
+  ok((await A.textContent('#whoTitle')).includes('도둑질') && !(await A.$('#whoBox .who-card[data-name="A"]')), 'A: 대상 고르기 창 (나는 후보에 없음)');
+  await target(A, 'B');
   await B.waitForSelector('#reactBar:not([hidden])', { timeout: 3000 });
   ok((await B.textContent('#blockBtn')) === '거절하기', 'B에게 거절 창');
   ok(await C.isHidden('#reactBar'), '거절 카드가 없는 C에게는 창이 안 뜸');
@@ -49,18 +55,20 @@ const ok = (c, l) => { if (!l) return; if (!c) failed++; console.log((c ? 'PASS 
   // 3. 차례 끝내기 → A의 거래 턴: B에게 "검"을 내밀며 "방패"라고 블러핑 → B가 꽃을 내밀며 수락
   await hand(B, ['꽃', '꽃']); await hand(A, ['검', '꽃']); await sleep(300);
   await A.click('#endTurnBtn'); await sleep(300);
-  await A.waitForSelector('#phaseBar:not([hidden])', { timeout: 3000 });
-  ok((await A.textContent('#phaseBar')).includes('거래 턴'), 'A: 차례를 끝내면 바로 거래 턴');
-  await A.click('#phaseBar [data-who] >> text=B'); await pickCard(A, '검');
-  await A.selectOption('#claimSel', '방패'); await A.click('#phaseBar [data-act="offer"]'); await sleep(300);
-  await B.waitForSelector('#phaseBar:not([hidden])', { timeout: 3000 });
-  ok((await B.textContent('#phaseBar')).includes('"방패"(이)라며'), 'B: A가 "방패"라고 말한 것만 보임 (실제로는 검)');
+  ok((await stageText(A)).includes('거래 턴') && (await A.evaluate(() => document.getElementById('game').classList.contains('shop'))), 'A: 차례를 끝내면 "거래 턴" 전환 화면 + 상점 분위기');
+  await A.waitForSelector('#whoBox.shop:not([hidden])', { timeout: 6000 });
+  ok((await A.textContent('#whoTitle')).includes('거래할 상대'), 'A: 전환 화면이 걷히면 상점풍 거래 상대 고르기 창');
+  await target(A, 'B'); await pickCard(A, '검');
+  ok((await A.textContent('#phaseBar')).includes('거래 턴') && (await A.textContent('#phaseBar')).includes('B'), 'A: 거래 막대에 고른 상대');
+  await A.fill('#claimText', '전설의 방패'); await A.click('#phaseBar [data-act="offer"]'); await sleep(300);
+  await B.waitForFunction(() => document.getElementById('phaseBar').textContent.includes('라며'), null, { timeout: 5000 });
+  ok((await B.textContent('#phaseBar')).includes('"전설의 방패"(이)라며'), 'B: A가 직접 적은 말("전설의 방패")이 그대로 보임 (실제로는 검, 없는 카드 이름도 됨)');
   if (SHOT) await B.screenshot({ path: SHOT + '/c-trade-answer.png' });
   await pickCard(B, '꽃'); await B.click('#phaseBar [data-act="accept"]');
   const bBefore = 2;
-  await sleep(1300); // 받은 카드 알림 다음에 차례 배너
-  ok(await B.evaluate(() => document.getElementById('turnBanner').classList.contains('show') && document.getElementById('turnBanner').textContent.includes('내 차례')), 'B 화면에 "내 차례입니다" 배너');
-  ok((await C.textContent('#turnBanner')).includes('B의 차례'), 'C 화면에 "B의 차례" 배너');
+  await B.waitForFunction(() => !document.getElementById('stage').hidden && document.getElementById('stage').textContent.includes('카드 사용 턴'), null, { timeout: 5000 });
+  ok((await stageText(B)).includes('내 차례'), 'B 화면에 "카드 사용 턴 · 내 차례" 전환 화면');
+  ok((await C.textContent('#stage')).includes('B의 차례'), 'C 화면에 "B의 차례" 전환 화면');
   ok((await st(B)).hand.length === bBefore + 1 && (await st(B)).hand.includes('검'), 'B가 검을 받고 차례 시작에 1장 뽑음 → ' + (await st(B)).hand);
   ok((await st(A)).hand.join() === '꽃,꽃', 'A는 검을 주고 꽃을 받음 → ' + (await st(A)).hand);
 
@@ -75,7 +83,7 @@ const ok = (c, l) => { if (!l) return; if (!c) failed++; console.log((c ? 'PASS 
   await C.waitForSelector('#pickBox:not([hidden])', { timeout: 3000 });
   await C.click('#pickBody button'); await C.click('#pickOk'); await sleep(400);
   ok((await st(A)).log.includes('상점에서'), '상점 기록');
-  await B.click('#endTurnBtn'); await B.waitForSelector('#phaseBar [data-act="skip"]', { timeout: 3000 }); await B.click('#phaseBar [data-act="skip"]'); await sleep(400);
+  await B.click('#endTurnBtn'); await B.waitForSelector('#whoBox.shop:not([hidden])', { timeout: 6000 }); await B.click('#whoBox [data-act="skip"]'); await sleep(400);
 
   // 5. 불공정 거래: C가 A의 손패를 보고 1장 가져오고 1장 줌
   await hand(C, ['불공정 거래', '꽃']); await hand(A, ['방패', '검']); await sleep(300);
@@ -88,14 +96,23 @@ const ok = (c, l) => { if (!l) return; if (!c) failed++; console.log((c ? 'PASS 
   ok(ca.hand.includes('방패') && aa.hand.includes('꽃'), '불공정 거래 성사: C ' + ca.hand + ' / A ' + aa.hand);
 
   // 6. C도 차례를 마치면 한 라운드 끝 → 헌납: 모두 1장씩 바치고, 섞어 공개, 다음 라운드
-  await hand(A, ['네크로노미콘', '꽃']); await sleep(300);
-  await C.click('#endTurnBtn'); await C.waitForSelector('#phaseBar [data-act="skip"]', { timeout: 3000 }); await C.click('#phaseBar [data-act="skip"]'); await sleep(500);
-  for (const p of [A, B, C]) await p.waitForSelector('#phaseBar.offering:not([hidden])', { timeout: 4000 });
-  ok(true, '라운드 끝: 모두에게 헌납 창');
+  await hand(A, ['네크로노미콘', '꽃']); await hand(B, ['꽃', '검']); await sleep(300);
+  await C.click('#endTurnBtn'); await C.waitForSelector('#whoBox.shop:not([hidden])', { timeout: 6000 }); await C.click('#whoBox [data-act="skip"]'); await sleep(500);
+  ok((await stageText(A)).includes('봉인 턴'), '라운드 끝: "봉인 턴" 전환 화면');
+  for (const p of [A, B, C]) await p.waitForSelector('#altarPage:not([hidden])', { timeout: 6000 });
+  ok(true, '전환 화면이 걷히면 모두에게 제단 화면');
   if (SHOT) await A.screenshot({ path: SHOT + '/c-offering.png' });
-  await pickCard(A, '네크로노미콘'); await A.click('#phaseBar [data-act="offerCard"]'); await sleep(200);
-  ok((await A.textContent('#phaseBar')).includes('기다리는 중'), 'A: 바치고 기다림');
-  for (const p of [B, C]) { await p.click('#hand li:nth-child(1) button'); await sleep(100); await p.click('#phaseBar [data-act="offerCard"]'); }
+  const drag = async (p, name) => { // 손패 카드를 끌어 제단 가운데에 놓는다
+    const c = await (await p.$(`#apHand .ap-card[aria-label="${name}"]`)).boundingBox(), a = await (await p.$('#apAltar')).boundingBox();
+    await p.mouse.move(c.x + c.width / 2, c.y + c.height / 2); await p.mouse.down();
+    await p.mouse.move(c.x + c.width / 2 + 30, c.y - 30, { steps: 4 }); await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2, { steps: 12 });
+    ok(await p.evaluate(() => document.getElementById('apAltar').classList.contains('hot') && !!document.querySelector('.ap-ghost')), p === A ? 'A: 카드를 끌면 손에 들리고, 제단 위에서 제단이 빛남' : '');
+    await p.mouse.up(); await sleep(700);
+  };
+  await drag(A, '네크로노미콘');
+  ok((await A.textContent('#apStatus')).includes('기다리는 중'), 'A: 네크로노미콘을 끌어 제단에 넣고 기다림');
+  await B.click('#apHand .ap-card[aria-label="꽃"]'); await B.click('#apOffer'); // 눌러서 고른 뒤 버튼으로도
+  await C.click('#apHand li:nth-child(1) .ap-card'); await C.click('#apOffer');
   await A.waitForSelector('#pickBox:not([hidden])', { timeout: 8000 }); // 제단 도둑 시간 뒤 공개
   ok((await A.textContent('#pickTitle')) === '제단 공개' && (await A.$$('#pickBody .ac')).length === 3, '제단 공개: 바친 카드 3장');
   if (SHOT) await A.screenshot({ path: SHOT + '/c-altar.png' });
